@@ -1,2 +1,2 @@
 Tool,Type,Arguments,Description
-python,winget,--id Python.Python.3.14,Python programming language
+python,winget,Python.Python.3.14,Python programming language

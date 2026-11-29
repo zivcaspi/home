@@ -1,0 +1,3 @@
+Tool,Type,Arguments,Description
+githubcopilotapp,winget,GitHub.CopilotApp,GitHub Copilot App
+githubcopilotcli,winget,GitHub.Copilot,GitHub Copilot CLI

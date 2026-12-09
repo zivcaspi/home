@@ -1,25 +1,27 @@
 # agency.toml
 #
-# The "spec" for this file is at "https://eng.ms/docs/agency/cli/agency-config.html"
+# To read more about this file, see https://eng.ms/docs/agency/cli/agency-config.html
+[mcps.builtins]
+workiq = true
+enghub = true
 
-[mcps]
+# Azure DevOps: managed by Agency, limited to the msazure organization
+[mcps.builtins.ado]
+type = "ado"
 
-[mcps.servers]
-ado = { args = ["-y", "@azure-devops/mcp", "msazure", "--authentication", "azcli"], command = "npx", tools = ["*"], type = "stdio" }
-bluebird = { headers = { x-mcp-ec-branch = "dev", x-mcp-ec-organization = "msazure", x-mcp-ec-project = "One", x-mcp-ec-repository = "Azure-Kusto-Service" }, tools = ["*"], type = "http", url = "https://mcp.bluebird-ai.net/" }
-kusto = { args = ["microsoft-fabric-rti-mcp"], command = "uvx", env = { KUSTO_DATABASE = "Kuskus", KUSTO_SERVICE_URI = "https://kuskushead.westeurope.kusto.windows.net" }, tools = ["*"], type = "stdio" }
+# Bluebird code search: pinned to Azure-Kusto-Service on the dev branch
+[mcps.builtins.bluebird]
+type = "bluebird"
+scopes = ["msazure", "msdata", "fabric", "microsoft"]
+
+# Kusto: Kuskus database on kuskushead
+[mcps.builtins.kusto_kuskus]
+type = "kusto"
+service_uri = "https://kuskushead.westeurope.kusto.windows.net"
+database = "Kuskus"
 
 [plugins]
 default = [
   "market:rust-sdk@playground",
-  "market:limn@agency-microsoft/playground",
   "market:engine-azure-profiler@agency-microsoft/playground",
 ]
-
-
-[mcps.builtins]
-workiq = true
-ado = true
-bluebird = true
-enghub = true
-
